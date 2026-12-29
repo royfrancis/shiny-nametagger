@@ -1,0 +1,6 @@
+---
+title: "Nametags"
+format:
+  nbis-nametag-typst:
+    keep-typ: false
+---

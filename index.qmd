@@ -4,7 +4,7 @@ info:
     line2: "Quantum Physicist"
     line3: "Quantum Research Institute"
     line4: "o.sterling@quantumri.edu"
-    line5: "United states"
+    line5: "United States"
     icon: "www/flags/us.svg"
   - line1: "Marcus Finnegan"
     line2: "Chief Technology Officer"
@@ -45,9 +45,9 @@ info:
     line3: "Australian Science Network"
     line4: "j.lee@australiascience.net.au"
 logo-left:
-  path: "www/logos/elixir.png"
+  path: "www/logos/scilifelab.svg"
 logo-right:
-  path: "www/logos/kth.png"
+  path: "www/logos/kth.svg"
 logo-left-height: 5.5mm
 logo-right-height: 5.5mm
 font-size: 16pt
@@ -57,15 +57,15 @@ paper-width: 210mm
 nametag-height: 55mm
 nametag-width: 90mm
 #bg-image:
-#  path: assets/abstract.png
+#  path: www/backgrounds/abstract.jpg
 trim-color: "#aeb6bf"
 text-color: "#2e4053"
 text-pos-x: 0mm
 text-pos-y: 0mm
 inset: 0.3em
 icon-size: 4.5mm
+fold: none
 format:
-  nametag-typst:
+  nbis-nametag-typst:
     keep-typ: false
-    font-paths: fonts
 ---
