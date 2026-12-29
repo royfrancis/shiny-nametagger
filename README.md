@@ -1,10 +1,10 @@
 # shiny-nametagger
 
-[![gh-actions-build-status](https://github.com/royfrancis/shiny-nametagger/workflows/build/badge.svg)](https://github.com/royfrancis/shiny-nametagger/actions?workflow=build) [![docker-hub](https://img.shields.io/docker/image-size/royfrancis/shiny-nametagger?label=dockerhub)](https://hub.docker.com/repository/docker/royfrancis/shiny-nametagger)
+[![ghcr](https://github.com/royfrancis/shiny-nametagger/actions/workflows/ghcr.yml/badge.svg)](https://github.com/royfrancis/shiny-nametagger/actions/workflows/ghcr.yml) [![dockerhub](https://github.com/royfrancis/shiny-nametagger/actions/workflows/dockerhub.yml/badge.svg)](https://github.com/royfrancis/shiny-nametagger/actions/workflows/dockerhub.yml) [![docker-hub](https://img.shields.io/docker/image-size/royfrancis/shiny-nametagger?label=dockerhub)](https://hub.docker.com/r/royfrancis/shiny-nametagger)
 
-A web app to create labels for clip-on name badges.
+A Shiny/Quarto web app to create labels for clip-on name badges.
 
-![](preview.jpg)
+![](preview.webp)
 
 ## Running the app
 
@@ -15,22 +15,54 @@ Click [here](https://nametagger.serve.scilifelab.se) to access an online instanc
 ### Run in a docker container
 
 ```
-docker run --platform=linux/amd64 --rm -p 8787:8787 royfrancis/shiny-nametagger:latest
+docker run --platform=linux/amd64 --rm -p 3838:3838 royfrancis/shiny-nametagger:latest
 ```
 
-The app should be available through a web browser at `http://0.0.0.0:8787`.
+The app should be available through a web browser at `http://localhost:3838`.
 
 ### Run in R
 
-Install the following R packages:
+Install [pixi](https://pixi.sh), then run this in the root directory of this repo. It installs R, Quarto and the R packages, and starts the app at `http://127.0.0.1:3838`.
 
 ```
-install.packages(c("shiny","markdown","colourpicker","shinyWidgets","bsicons","readr"))
-remotes::install_github("rstudio/bslib")
-remotes::install_github("quarto-dev/quarto-r")
+pixi run shiny
 ```
 
-This repo is not an R package. In the root directory of this repo, run app using `shiny::runApp()`.
+To use your own R and Quarto, install the following R packages and run the app using `shiny::runApp()`. This repo is not an R package.
+
+```
+install.packages(c("shiny", "bslib", "quarto", "markdown", "colourpicker", "shinyWidgets", "readr", "later", "promises", "processx", "yaml"))
+```
+
+### Build a docker image
+
+```
+docker build --platform=linux/amd64 -t shiny-nametagger:latest .
+docker run --platform=linux/amd64 --rm -p 3838:3838 shiny-nametagger:latest
+```
+
+A new version tag, for example `v1.2.3`, builds the image and pushes it to GitHub Container Registry and Docker Hub.
+
+## Fonts
+
+Lato is included in the app. Any other font from [Google Fonts](https://fonts.google.com) can be selected under *Styling*. The names in the list are in `google-fonts.txt`.
+
+The interface of the app uses Geist, which is in `www/fonts`.
+
+Letters that a font does not have are taken from Lato. Other writing systems (such as Chinese, Arabic and Hindi), symbols and emoji are printed with Noto fonts, which are downloaded when a text needs them. The server needs internet access to download fonts. The text is not sent to Google.
+
+## User data
+
+- Uploaded files, downloaded fonts, caches and PDFs are kept in a separate temporary folder for each user. The folder is deleted when the user closes the app, and all folders are deleted when the app is stopped, also if it is killed.
+- A PDF can only be opened through the session that created it.
+
+## Input
+
+Example files are available in `example-input`. The number of nametags and any ignored input are shown below the data. Text is printed exactly as written, and formatting such as `**bold**` is not used.
+
+## Nametag template
+
+The nametags use the [quarto-typst-nametag](https://github.com/royfrancis/quarto-typst-nametag) extension. All images in `www/backgrounds` and `www/logos` are listed in the app.
 
 ## Acknowledgements
 
@@ -40,4 +72,4 @@ This repo is not an R package. In the root directory of this repo, run app using
 
 ---
 
-2025 • Roy Francis
+2026 • NBIS
